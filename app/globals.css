@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy:  #0F2044;
+  --blue:  #1A3A6B;
+  --gold:  #E8A000;
+  --light: #EDF2FA;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background: #F4F6FB;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+/* Safe-area support for iOS */
+.safe-top    { padding-top:    env(safe-area-inset-top,    0px); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Party dot */
+.party-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Option button states */
+.opt-btn {
+  transition: transform 0.1s, box-shadow 0.1s;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.opt-btn:active:not(:disabled) { transform: scale(0.97); }
+.opt-btn.correct { border-color: #3a7d23 !important; background: #EAF3DE !important; }
+.opt-btn.wrong   { border-color: #E24B4A !important; background: #FCEBEB !important; }
+.opt-btn.reveal  { border-color: #3a7d23 !important; background: #EAF3DE !important; }
+
+/* Timer ring animation */
+@keyframes timerShrink {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: 100; }
+}
+
+/* Streak pulse */
+@keyframes streakPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.2); }
+  70%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+.streak-pop { animation: streakPop 0.4s ease; }
+
+/* Smooth page transitions */
+.page-enter { animation: slideUp 0.28s ease-out both; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c8d4e8; border-radius: 99px; }
